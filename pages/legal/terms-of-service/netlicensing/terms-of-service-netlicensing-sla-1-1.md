@@ -57,5 +57,5 @@ The Service Commitment does not apply to any unavailability, suspension or termi
 
 (v) or arising from our suspension and termination of your right to use NetLicensing Services in connection with any breach by you of the Terms of Service or otherwise in accordance with the Terms of Service (collectively, the “NetLicensing SLA Exclusions”). If availability is impacted by factors other than those used in our Monthly Uptime Percentage calculation, then we may issue a Service Credit considering such factors at our discretion.
 
-Effective: February 1, 2027  
+Effective: January 1, 2027  
 Version: v1.1
