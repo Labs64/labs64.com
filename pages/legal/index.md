@@ -25,6 +25,8 @@ tags:
 
 ### Service Level Agreement - NetLicensing
 
+*   [Version 1.1](/legal/terms-of-service/netlicensing/service-level-agreement-1-1/ "1.1"): February 1, 2027
+    
 *   [Version 1.0](/legal/terms-of-service/netlicensing/service-level-agreement-1-0/ "1.0"): October 1, 2016
     
 
