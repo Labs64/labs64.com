@@ -1,0 +1,208 @@
+/* Styles for /guidechimp/ only. Colors are the DESIGN.md palette and tints of it. */
+
+/* Tour styling: these three rules are printed on the page under "Style and extend". */
+.gc-tooltip { border-radius: 8px; }
+.gc-title { color: #7B2A10; font-weight: 400; }
+.gc-progressbar { background-color: #7B2A10; }
+
+.gc-tooltip:focus { outline: none; }
+.gc-tooltip [tabindex="0"]:focus-visible,
+.gc-tooltip button:focus-visible { outline: 2px solid #7B2A10; outline-offset: 2px; }
+.gc-tooltip .gc-description { text-align: left; color: #515151; }
+.gc-tooltip .gc-custom-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* Larger hit areas and darker idle states than the library defaults. */
+.gc-tooltip .gc-close { width: 32px; height: 32px; margin: 2px; opacity: .65; }
+.gc-tooltip .gc-close:hover { opacity: 1; }
+.gc-tooltip .gc-close:before, .gc-tooltip .gc-close:after { left: 8px; width: 16px; }
+.gc-tooltip .gc-navigation { align-items: center; }
+.gc-tooltip .gc-navigation-prev, .gc-tooltip .gc-navigation-next { position: relative; border-color: #87888A; }
+.gc-tooltip .gc-navigation-prev:hover, .gc-tooltip .gc-navigation-next:hover { border-color: #E14817; }
+.gc-tooltip .gc-navigation-prev::after, .gc-tooltip .gc-navigation-next::after { content: ""; position: absolute; top: -8px; right: -8px; bottom: -13px; left: -13px; }
+.gc-tooltip .gc-pagination-theme-circles { display: flex; }
+.gc-tooltip .gc-pagination-theme-circles .gc-pagination-item { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin: 0; background: transparent; }
+.gc-tooltip .gc-pagination-theme-circles .gc-pagination-item::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #87888A; }
+.gc-tooltip .gc-pagination-theme-circles .gc-pagination-item:hover::before,
+.gc-tooltip .gc-pagination-theme-circles .gc-pagination-item.gc-pagination-active::before { background: #E14817; }
+.gc-tooltip .gc-pagination-theme-circles .gc-pagination-item.gc-pagination-active::before { width: 10px; height: 10px; }
+.gc-tooltip .gc-copyright { color: #5F5F5F; }
+
+.gc-page, .gc-tooltip { --mono: SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+.gc-page { --umber: #7B2A10; --ember: #E14817; --apricot: #F9E1C4; --tint: rgba(123, 42, 16, .06); --line: rgba(123, 42, 16, .18); }
+.gc-page ::selection { background: var(--apricot); color: #000; }
+.gc-page :focus-visible { outline: 2px solid var(--umber); outline-offset: 3px; }
+/* --gc-header is the navbar's measured height, set by the page script. The navbar wraps at some widths. */
+.gc-page [id] { scroll-margin-top: calc(var(--gc-header, 51px) + 24px); }
+.gc-wrap { max-width: 1130px; margin: 0 auto; padding: 0 20px; }
+.gc-page p { margin: 0 0 15px; max-width: 70ch; }
+.gc-page h2 { text-align: left; color: var(--umber); font-size: 24px; line-height: 36px; margin: 0 0 15px; }
+.gc-page h3 { margin: 35px 0 10px; }
+.gc-page code { overflow-wrap: anywhere; font-family: var(--mono); font-size: .9em; color: var(--umber); background: var(--tint); border-radius: 2px; padding: 1px 4px; }
+
+/* Buttons */
+.gc-btn { display: inline-block; border: 2px solid var(--umber, #7B2A10); border-radius: 2px; background: transparent; color: #7B2A10; font-size: 15px; font-weight: 400; line-height: 22px; padding: 9px 22px; text-align: center; cursor: pointer; transition: background-color .2s, color .2s; }
+a.gc-btn-dark { border-bottom: 2px solid #7B2A10; }
+.gc-btn-dark:hover, a.gc-btn-dark:hover { background: #7B2A10; color: #fff; border-bottom: 2px solid #7B2A10; }
+.gc-hero :focus-visible { outline-color: #fff; }
+.gc-btn[disabled] { opacity: .5; cursor: not-allowed; }
+.gc-btn[disabled]:hover { background: transparent; color: inherit; }
+
+/* Hero */
+.gc-hero { padding: 110px 0 50px; color: #fff; background: linear-gradient(90deg, rgba(123, 42, 16, .72) max(640px, 55%), rgba(123, 42, 16, .25) calc(max(640px, 55%) + 320px)), url(../img/netlicensing-stage-banner-01.png) center / cover; }
+.gc-page .gc-hero h1 { margin: 0 0 15px; font-size: 36px; line-height: 42px; letter-spacing: -.01em; }
+.gc-page .gc-hero p { color: #fff; }
+.gc-page .gc-hero .gc-lead { font-size: 18px; line-height: 28px; max-width: 56ch; margin-bottom: 30px; }
+.gc-hero a, .gc-hero a:focus { color: var(--apricot); border-bottom: 1px dotted var(--apricot); }
+.gc-hero a:hover { color: #fff; }
+.gc-command { display: flex; align-items: center; justify-content: space-between; gap: 15px; max-width: 520px; background: #fff; border-radius: 2px; padding: 10px 10px 10px 18px; }
+.gc-page .gc-command code { background: none; font-size: 15px; padding: 0; color: #515151; overflow-x: auto; white-space: nowrap; }
+.gc-command code::before { content: "$ "; color: #5F5F5F; -webkit-user-select: none; user-select: none; }
+.gc-hero .gc-command :focus-visible { outline-color: var(--umber); }
+.gc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 15px 25px; margin: 20px 0 0; }
+.gc-hero .gc-status { margin: 10px 0 0; min-height: 22px; }
+.gc-facts { display: flex; flex-wrap: wrap; gap: 8px 30px; list-style: none; padding: 0; margin: 10px 0 15px; }
+.gc-page .gc-hero .gc-nocode-link { margin: 0; }
+
+/* Hero tooltip: the one place the product is shown before the tour runs. */
+.gc-hero > .gc-wrap { position: relative; }
+.gc-specimen { position: relative; max-width: 400px; margin: 26px 0 0; padding: 22px 26px 26px; background: #fff; border-radius: 8px; box-shadow: 0 18px 40px rgba(0, 0, 0, .28); }
+.gc-specimen::before { content: ""; position: absolute; left: 40px; top: -14px; border: 14px solid transparent; border-top: 0; border-bottom-color: #fff; }
+.gc-specimen-head { display: flex; align-items: center; gap: 4px; margin: 0 0 6px -14px; }
+.gc-page .gc-specimen h2 { margin: 0; font-size: 36px; line-height: 42px; font-weight: 300; }
+.gc-page .gc-hero .gc-specimen p { color: #515151; font-size: 15px; line-height: 22px; margin-bottom: 18px; }
+.gc-specimen .gc-btn { width: 100%; }
+.gc-hero .gc-specimen :focus-visible { outline-color: #7B2A10; }
+/* Out of the way while the real tooltip is on screen. */
+.gc-touring .gc-specimen { visibility: hidden; }
+
+@media (min-width: 992px) {
+    /* Beside the install command, pointing at it. The left offset follows the command box width. */
+    .gc-specimen { position: absolute; left: 574px; top: 96px; width: 384px; margin: 0; }
+    /* Keep the rest of the left column clear of the tooltip. */
+    .gc-page .gc-hero .gc-lead, .gc-hero .gc-actions, .gc-hero .gc-status, .gc-hero .gc-facts, .gc-hero .gc-nocode-link { max-width: 540px; }
+    .gc-specimen::before { left: -14px; top: 62px; border: 14px solid transparent; border-left: 0; border-right-color: #fff; }
+}
+
+.gc-copy { flex: none; border: 1px solid var(--umber); border-radius: 2px; background: #fff; color: var(--umber); font-size: 12px; font-weight: 400; line-height: 18px; padding: 4px 12px; cursor: pointer; }
+.gc-copy:hover { background: var(--umber); color: #fff; }
+
+/* Quick start column and side panel */
+.gc-doc { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 60px; padding-top: 55px; padding-bottom: 60px; }
+.gc-column > section + section { margin-top: 70px; }
+.gc-stick { position: -webkit-sticky; position: sticky; top: calc(var(--gc-header, 51px) + 24px); max-height: calc(100vh - var(--gc-header, 51px) - 44px); overflow-y: auto; padding: 3px; }
+.gc-panel { margin-bottom: 30px; }
+.gc-panel .gc-btn { width: 100%; }
+.gc-panel ul { list-style: none; padding: 0; margin: 15px 0 0; }
+.gc-panel li { padding: 5px 0; }
+.gc-panel .gc-status:empty { display: none; }
+.gc-nocode { background: #FFF8EF; border: 1px solid var(--apricot); border-radius: 8px; padding: 20px; }
+.gc-page .gc-nocode h2 { font-size: 18px; line-height: 24px; }
+.gc-nocode .gc-btn { width: 100%; margin-bottom: 15px; }
+.gc-nocode p:last-child { margin: 0; }
+
+/* Collapsed example */
+.gc-details summary { display: list-item; width: max-content; max-width: 100%; margin-bottom: 15px; color: var(--umber); font-weight: 400; cursor: pointer; }
+.gc-details summary:hover { color: var(--ember); }
+
+/* Code blocks */
+.gc-code { position: relative; background: var(--tint); border: 1px solid var(--line); border-radius: 4px; margin: 0 0 20px; }
+.gc-code .gc-copy { position: absolute; top: 8px; right: 8px; }
+.gc-page .gc-code pre { margin: 0; padding: 18px 90px 16px 18px; border: 0; background: none; font-size: 13px; line-height: 21px; color: #515151; /* Long lines wrap instead of scrolling sideways. Copying keeps the original lines. */
+    white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; overflow: auto; -moz-tab-size: 4; tab-size: 4;
+    /* Fades and shadows at the right and bottom edges show there is more to scroll. */
+    background:
+        linear-gradient(to left, #F7F2F1 30%, rgba(247, 242, 241, 0)) right / 48px 100% no-repeat local,
+        linear-gradient(to top, #F7F2F1 30%, rgba(247, 242, 241, 0)) bottom / 100% 40px no-repeat local,
+        linear-gradient(to left, rgba(123, 42, 16, .22), rgba(123, 42, 16, 0)) right / 18px 100% no-repeat scroll,
+        linear-gradient(to top, rgba(123, 42, 16, .22), rgba(123, 42, 16, 0)) bottom / 100% 14px no-repeat scroll; }
+.gc-code pre::-webkit-scrollbar { width: 8px; height: 8px; }
+.gc-code pre::-webkit-scrollbar-thumb { background: rgba(123, 42, 16, .4); border-radius: 4px; }
+.gc-code pre::-webkit-scrollbar-track { background: transparent; }
+/* Long first lines start below the Copy button, so they need no right padding for it. */
+.gc-page .gc-code-long pre { padding: 46px 18px 16px; }
+.gc-page .gc-code pre code { background: none; padding: 0; color: inherit; font-size: inherit; white-space: pre-wrap; }
+.gc-page .gc-note { font-size: 12px; line-height: 18px; color: #5F5F5F; }
+.gc-page .gc-list { padding-inline-start: 20px !important; margin-bottom: 20px; } /* labs64.css zeroes list padding */
+.gc-list li { margin-bottom: 8px; max-width: 68ch; }
+
+/* Photo bands */
+.gc-band .gc-wrap { text-align: center; }
+.gc-page .gc-band h2 { text-align: center; }
+.gc-page .gc-band p { margin-left: auto; margin-right: auto; }
+
+/* Plugins */
+.gc-plugins { padding-top: 60px; padding-bottom: 50px; }
+.gc-plugins > .gc-code, .gc-paid { max-width: 760px; }
+.gc-plugin-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 0 60px; margin-bottom: 25px; }
+.gc-plugin-groups dl { margin: 0; }
+.gc-plugin-groups dt { font-weight: 400; color: #515151; padding-top: 12px; border-top: 1px solid var(--line); }
+.gc-plugin-groups dd { margin: 2px 0 12px; }
+
+/* Licensing and pricing */
+.gc-licensing { padding-top: 60px; padding-bottom: 70px; }
+.gc-choose, .gc-plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.gc-choose { margin: 0 0 40px; }
+.gc-choose dt { color: var(--umber); font-size: 18px; font-weight: 400; margin-bottom: 6px; }
+.gc-choose strong { font-weight: 700; }
+.gc-plan { display: flex; flex-direction: column; border: 1px solid var(--umber); border-radius: 2px; background: #fff; text-align: center; }
+.gc-page .gc-plan h3 { margin: 0; padding: 14px; background: var(--umber); color: #fff; font-weight: 300; }
+.gc-page .gc-plan .gc-price { max-width: none; margin: 0; padding: 18px 10px; font-size: 24px; line-height: 34px; color: var(--umber); }
+.gc-plan dl { margin: 0 0 20px; }
+.gc-plan dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 15px; padding: 11px 18px; text-align: left; }
+.gc-plan dl div:nth-child(odd) { background: var(--tint); }
+.gc-plan dt { font-weight: 300; }
+.gc-plan dd { text-align: right; font-weight: 400; }
+.gc-plan dd.gc-no { color: #5F5F5F; font-weight: 300; }
+.gc-plan .gc-btn { margin: auto 18px 18px; }
+.gc-page .gc-plan .gc-footnote { margin: 0 18px 20px; font-size: 12px; line-height: 18px; text-align: left; }
+.gc-page .nlic-attribution { text-align: right; font-size: 12px; margin-top: 10px; }
+
+/* Floating run button */
+.gc-dock { position: fixed; right: 20px; bottom: 20px; z-index: 900; background: #fff; border-radius: 2px; box-shadow: 0 6px 20px rgba(0, 0, 0, .18); }
+.gc-dock[hidden] { display: none; }
+
+@media (max-width: 991px) {
+    .gc-doc { grid-template-columns: minmax(0, 1fr); gap: 50px; }
+    .gc-panel { display: none; }
+    .gc-stick { position: static; max-height: none; overflow: visible; padding: 0; }
+    .gc-choose, .gc-plans, .gc-plugin-groups { grid-template-columns: minmax(0, 1fr); }
+    .gc-plans { max-width: 460px; margin: 0 auto; }
+    .gc-dock { right: 12px; bottom: 12px; }
+    .gc-hero { background-image: linear-gradient(rgba(123, 42, 16, .72), rgba(123, 42, 16, .72)), url(../img/netlicensing-stage-banner-01.png); }
+    .gc-page .gc-code pre { padding: 46px 18px 16px; }
+}
+
+/* A wrapped navbar (two rows) needs a taller hero offset; the 117px fallback covers pages without the script. */
+@media (min-width: 768px) and (max-width: 991px) {
+    .gc-hero { padding-top: 140px; }
+    .gc-page [id] { scroll-margin-top: calc(var(--gc-header, 101px) + 24px); }
+}
+
+@media (max-width: 600px) {
+    .gc-page .gc-band { background-size: cover; background-position: 30% center; }
+    .gc-hero { padding-top: 85px; }
+    .gc-page .gc-hero .gc-lead { font-size: 15px; line-height: 22px; }
+    .gc-page .gc-command code { font-size: 12px; white-space: normal; }
+    .gc-specimen { padding: 18px 20px 20px; }
+    .gc-specimen img { width: 56px; height: 56px; }
+    .gc-page .gc-specimen h2 { font-size: 24px; line-height: 36px; }
+    .gc-page .gc-code pre { font-size: 12px; line-height: 19px; }
+    /* GuideChimp adds .gc to the body during a tour. Shorter code leaves room for the tooltip below it. */
+    .gc .gc-page #gc-code-start pre, .gc .gc-page #gc-code-steps pre { max-height: 300px; overflow: auto; }
+}
+
+/* Short screens, such as a phone held sideways: keep tour targets small enough to sit above the tooltip. */
+@media (max-height: 500px) {
+    .gc .gc-page #gc-code-start pre, .gc .gc-page #gc-code-steps pre, .gc .gc-page #gc-code-style pre { max-height: 76px; overflow: auto; }
+}
+
+@media (pointer: coarse) {
+    .gc-copy { min-width: 64px; min-height: 44px; }
+    .gc-page .gc-code pre { padding-top: 60px; }
+    .gc-details summary { padding: 11px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gc-btn, .gc-control, .gc-tooltip { transition: none !important; }
+}
+.gc-tooltip code { font-family: var(--mono); color: #7B2A10; background: rgba(123, 42, 16, .06); border-radius: 2px; }
