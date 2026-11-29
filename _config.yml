@@ -67,6 +67,7 @@ exclude:
   - _serve.sh
   - _new_post.sh
   - DESIGN.md
+  - PRODUCT.md
   - vendor
 
 defaults:
