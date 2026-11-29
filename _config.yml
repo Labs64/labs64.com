@@ -60,6 +60,14 @@ exclude:
   - LICENSE
   - README.md
   - .gitignore
+  - Dockerfile
+  - docker-compose.yml
+  - .dockerignore
+  - _config_dev.yml
+  - _serve.sh
+  - _new_post.sh
+  - DESIGN.md
+  - vendor
 
 defaults:
   -
